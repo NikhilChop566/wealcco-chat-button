@@ -1,1 +1,122 @@
+<!-- Wealcco AI Chat — On-Page Popup Widget (iframe) for WordPress
+     Paste into a WordPress Custom HTML block, Header/Footer plugin, or theme footer.php.
+     Opens the chat right on the home page inside a popup (no new page).
+     Xero sign-in opens in a small popup window and works even when third-party cookies are blocked. -->
+<style>
+  .wealcco-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99990;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 9999px;
+    background: #0f172a;
+    color: #ffffff;
+    font: 600 14px/1 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .wealcco-fab:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+  }
+  .wealcco-fab svg {
+    width: 18px;
+    height: 18px;
+    color: #2dd4bf;
+  }
+  .wealcco-panel {
+    position: fixed;
+    right: 20px;
+    bottom: 82px;
+    z-index: 99991;
+    width: min(400px, calc(100vw - 24px));
+    height: min(600px, calc(100vh - 110px));
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+    border: 1px solid #e2e8f0;
+    display: none;
+  }
+  .wealcco-panel.open {
+    display: block;
+  }
+  .wealcco-panel iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .wealcco-close {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99992;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 9999px;
+    background: #0f172a;
+    color: #ffffff;
+    font: 400 22px/1 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+  }
+  .wealcco-close.open {
+    display: inline-flex;
+  }
+</style>
 
+<div id="wealcco-chat-panel" class="wealcco-panel" aria-hidden="true">
+  <iframe
+    id="wealcco-chat-iframe"
+    title="Wealcco Chat"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+  ></iframe>
+</div>
+
+<button id="wealcco-chat-open" type="button" class="wealcco-fab" aria-label="Open Wealcco Chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>
+  Chat
+</button>
+
+<button id="wealcco-chat-close" type="button" class="wealcco-close" aria-label="Close Wealcco Chat">
+  &times;
+</button>
+
+<script>
+  (function () {
+    var CHAT_URL = "https://wealcco-chatbot-demo.onrender.com/public-chat?embed=1";
+    var panel = document.getElementById("wealcco-chat-panel");
+    var iframe = document.getElementById("wealcco-chat-iframe");
+    var openBtn = document.getElementById("wealcco-chat-open");
+    var closeBtn = document.getElementById("wealcco-chat-close");
+    var loaded = false;
+
+    function toggle(show) {
+      if (show && !loaded) {
+        iframe.src = CHAT_URL;
+        loaded = true;
+      }
+      panel.classList.toggle("open", show);
+      panel.setAttribute("aria-hidden", show ? "false" : "true");
+      openBtn.style.display = show ? "none" : "inline-flex";
+      closeBtn.classList.toggle("open", show);
+    }
+
+    openBtn.addEventListener("click", function () { toggle(true); });
+    closeBtn.addEventListener("click", function () { toggle(false); });
+  })();
+</script>
